@@ -1,0 +1,61 @@
+<app-filter-custom
+  [id]="'tax-rate-filter'"
+  [fields]="filterFields"
+  [filters]="filters"
+  [config]="filterConfig"
+  [filterActions]="filterActions"
+  [loading]="loading"
+  (filtersChange)="onFiltersChange($event)"
+></app-filter-custom>
+
+<app-table-custom
+  [id]="'tax-rate-table'"
+  [data]="data"
+  [columns]="columns"
+  [loading]="loading"
+  [showIndexList]="true"
+  [stripedRows]="true"
+  [rowActions]="rowActions"
+  [rowActionsWidth]="'160px'"
+  [pagination]="pagination"
+  [toolbar]="toolbar"
+  [toolbarActions]="toolbarActions"
+  (pageChange)="onPageChange($event)"
+  (sortChange)="onSortChange($event)"
+  (refresh)="loadData()"
+></app-table-custom>
+
+<!-- Cột mã: mã thuế suất + badge Dùng chung / Mặc định -->
+<ng-template #codeTpl let-row>
+  <span class="tax-rate-code">
+    <strong>{{ row.code }}</strong>
+    @if (row.isShared) {
+      <nz-tag nzColor="blue">{{ 'common.shared' | translate }}</nz-tag>
+    }
+    @if (row.isDefault) {
+      <nz-tag nzColor="gold">{{ 'mdm.taxRate.isDefault' | translate }}</nz-tag>
+    }
+  </span>
+</ng-template>
+
+<!-- Cột thuế suất (%) -->
+<ng-template #rateTpl let-row>
+  <span>{{ row.rate != null ? row.rate + '%' : '-' }}</span>
+</ng-template>
+
+<!-- Sheet xem chi tiết -->
+<app-tax-rate-detail
+  [(visible)]="detailVisible"
+  [taxRateId]="detailId"
+  [canEdit]="detailCanEdit"
+  (edit)="openEdit($event)"
+></app-tax-rate-detail>
+
+<!-- Sheet thêm mới / chỉnh sửa -->
+<app-add-or-update-tax-rate
+  [(visible)]="formVisible"
+  [taxRate]="editing"
+  [defaultTaxTypeCode]="filters['taxTypeCode'] || null"
+  [nextSortOrder]="nextSortOrder"
+  (saved)="onSaved()"
+></app-add-or-update-tax-rate>

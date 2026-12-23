@@ -1,0 +1,173 @@
+<nz-drawer
+  [nzVisible]="visible"
+  nzPlacement="right"
+  [nzWidth]="720"
+  [nzTitle]="(isEdit ? 'mdm.taxRate.editTitle' : 'mdm.taxRate.createTitle') | translate"
+  [nzMaskClosable]="false"
+  [nzClosable]="!saving"
+  [nzFooter]="footerTpl"
+  (nzOnClose)="close()"
+>
+  <ng-container *nzDrawerContent>
+    <form nz-form [formGroup]="form" nzLayout="vertical" (ngSubmit)="submit()">
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label nzRequired>{{ 'mdm.taxRate.taxType' | translate }}</nz-form-label>
+            <nz-form-control [nzErrorTip]="'mdm.taxRate.taxTypeRequired' | translate">
+              <nz-select formControlName="taxTypeCode" nzShowSearch>
+                @for (t of taxTypes; track t.id) {
+                  <nz-option [nzValue]="t.code" [nzLabel]="t.code + ' — ' + t.name"></nz-option>
+                }
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label nzRequired>{{ 'mdm.taxRate.code' | translate }}</nz-form-label>
+            <nz-form-control [nzErrorTip]="'mdm.taxRate.codeInvalid' | translate">
+              <input nz-input formControlName="code" maxlength="30" class="uppercase" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="16">
+          <nz-form-item>
+            <nz-form-label nzRequired>{{ 'mdm.taxRate.name' | translate }}</nz-form-label>
+            <nz-form-control [nzErrorTip]="'mdm.taxRate.nameRequired' | translate">
+              <input nz-input formControlName="name" maxlength="150" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzSpan]="8">
+          <nz-form-item>
+            <nz-form-label>{{ 'mdm.taxRate.einvoiceCode' | translate }}</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="einvoiceCode" maxlength="20" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label nzRequired>{{ 'mdm.taxRate.calcMethod' | translate }}</nz-form-label>
+            <nz-form-control [nzErrorTip]="'mdm.taxRate.calcMethodRequired' | translate">
+              <nz-select formControlName="calcMethod">
+                @for (m of calcMethods; track m) {
+                  <nz-option [nzValue]="m" [nzLabel]="calcMethodKey(m) | translate"></nz-option>
+                }
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label [nzRequired]="isPercent">{{
+              'mdm.taxRate.rate' | translate
+            }}</nz-form-label>
+            <nz-form-control [nzErrorTip]="'mdm.taxRate.rateInvalid' | translate">
+              <nz-input-number
+                formControlName="rate"
+                [nzMin]="0"
+                [nzMax]="100"
+                [nzStep]="0.5"
+                [nzPrecision]="4"
+                class="w-full"
+              ></nz-input-number>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label nzRequired>{{ 'mdm.taxRate.effectiveFrom' | translate }}</nz-form-label>
+            <nz-form-control [nzErrorTip]="'mdm.taxRate.effectiveFromRequired' | translate">
+              <nz-date-picker
+                formControlName="effectiveFrom"
+                nzFormat="dd/MM/yyyy"
+                class="w-full"
+              ></nz-date-picker>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label>{{ 'mdm.taxRate.effectiveTo' | translate }}</nz-form-label>
+            <nz-form-control [nzErrorTip]="'mdm.taxRate.effectiveToInvalid' | translate">
+              <nz-date-picker
+                formControlName="effectiveTo"
+                nzFormat="dd/MM/yyyy"
+                [nzDisabledDate]="disableEndDate"
+                class="w-full"
+              ></nz-date-picker>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="24">
+          <nz-form-item>
+            <nz-form-label>{{ 'mdm.taxRate.legalReference' | translate }}</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="legalReference" maxlength="255" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzSpan]="8">
+          <nz-form-item>
+            <nz-form-label>{{ 'mdm.taxRate.sortOrder' | translate }}</nz-form-label>
+            <nz-form-control>
+              <nz-input-number
+                formControlName="sortOrder"
+                [nzMin]="0"
+                [nzStep]="1"
+                class="w-full"
+              ></nz-input-number>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzSpan]="8">
+          <nz-form-item>
+            <nz-form-label>{{ 'mdm.taxRate.isDefault' | translate }}</nz-form-label>
+            <nz-form-control>
+              <nz-switch formControlName="isDefault"></nz-switch>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col [nzSpan]="8">
+          <nz-form-item>
+            <nz-form-label>{{ 'mdm.taxRate.isActive' | translate }}</nz-form-label>
+            <nz-form-control>
+              <nz-switch formControlName="isActive"></nz-switch>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <button type="submit" hidden></button>
+    </form>
+  </ng-container>
+</nz-drawer>
+
+<ng-template #footerTpl>
+  <div class="drawer-footer">
+    <button nz-button type="button" [disabled]="saving" (click)="close()">
+      {{ 'common.actions.cancel' | translate }}
+    </button>
+    <button nz-button nzType="primary" type="button" [nzLoading]="saving" (click)="submit()">
+      <span nz-icon nzType="save"></span>
+      {{ 'common.actions.save' | translate }}
+    </button>
+  </div>
+</ng-template>

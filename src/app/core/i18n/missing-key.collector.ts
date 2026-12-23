@@ -72,7 +72,10 @@ export class AppMissingTranslationHandler implements MissingTranslationHandler {
   private readonly collector = inject(MissingKeyCollector);
 
   handle(params: MissingTranslationHandlerParams): StrictTranslation {
-    this.collector.add(params.key);
+    // Bản dịch còn đang tải (mở app / đổi ngôn ngữ / nạp lại) thì khóa chưa chắc đã thiếu -> không ghi nhận.
+    if (!params.translateService.isLoading()) {
+      this.collector.add(params.key);
+    }
     return params.key;
   }
 }

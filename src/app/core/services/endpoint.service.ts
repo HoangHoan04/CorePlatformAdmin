@@ -134,5 +134,44 @@ export class EndpointService {
       EXCEL_EXPORT: `${this.baseUrl}/mdm/banks/excel/export`,
       EXCEL_IMPORT: `${this.baseUrl}/mdm/banks/excel/import`,
     },
+    /** TaxTypesController — api/mdm/tax-types */
+    TAX_TYPES: {
+      PAGINATION: `${this.baseUrl}/mdm/tax-types/pagination`,
+      DETAIL: (id: string) => `${this.baseUrl}/mdm/tax-types/${id}`,
+      CREATE: `${this.baseUrl}/mdm/tax-types/create`,
+      UPDATE: `${this.baseUrl}/mdm/tax-types/update`,
+      ACTIVATE: `${this.baseUrl}/mdm/tax-types/activate`,
+      DEACTIVATE: `${this.baseUrl}/mdm/tax-types/deactivate`,
+      SELECT_BOX: `${this.baseUrl}/mdm/tax-types/select-box`,
+      EXCEL_TEMPLATE: `${this.baseUrl}/mdm/tax-types/excel/template`,
+      EXCEL_EXPORT: `${this.baseUrl}/mdm/tax-types/excel/export`,
+      EXCEL_IMPORT: `${this.baseUrl}/mdm/tax-types/excel/import`,
+    },
+    /** TaxRatesController — api/mdm/tax-rates */
+    TAX_RATES: {
+      PAGINATION: `${this.baseUrl}/mdm/tax-rates/pagination`,
+      DETAIL: (id: string) => `${this.baseUrl}/mdm/tax-rates/${id}`,
+      CREATE: `${this.baseUrl}/mdm/tax-rates/create`,
+      UPDATE: `${this.baseUrl}/mdm/tax-rates/update`,
+      ACTIVATE: `${this.baseUrl}/mdm/tax-rates/activate`,
+      DEACTIVATE: `${this.baseUrl}/mdm/tax-rates/deactivate`,
+      SELECT_BOX: `${this.baseUrl}/mdm/tax-rates/select-box`,
+      EXCEL_TEMPLATE: `${this.baseUrl}/mdm/tax-rates/excel/template`,
+      EXCEL_EXPORT: `${this.baseUrl}/mdm/tax-rates/excel/export`,
+      EXCEL_IMPORT: `${this.baseUrl}/mdm/tax-rates/excel/import`,
+    },
+    // UomCategoriesController — api/mdm/uom-categories
+    UOM_CATEGORIES: {
+      PAGINATION: `${this.baseUrl}/mdm/uom-categories/pagination`,
+      DETAIL: (id: string) => `${this.baseUrl}/mdm/uom-categories/${id}`,
+      CREATE: `${this.baseUrl}/mdm/uom-categories/create`,
+      UPDATE: `${this.baseUrl}/mdm/uom-categories/update`,
+      ACTIVATE: `${this.baseUrl}/mdm/uom-categories/activate`,
+      DEACTIVATE: `${this.baseUrl}/mdm/uom-categories/deactivate`,
+      SELECT_BOX: `${this.baseUrl}/mdm/uom-categories/select-box`,
+      EXCEL_TEMPLATE: `${this.baseUrl}/mdm/uom-categories/excel/template`,
+      EXCEL_EXPORT: `${this.baseUrl}/mdm/uom-categories/excel/export`,
+      EXCEL_IMPORT: `${this.baseUrl}/mdm/uom-categories/excel/import`,
+    },
   } as const;
 }

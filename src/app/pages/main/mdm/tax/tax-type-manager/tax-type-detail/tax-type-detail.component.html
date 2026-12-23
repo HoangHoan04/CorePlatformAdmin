@@ -1,0 +1,60 @@
+<nz-drawer
+  [nzVisible]="visible"
+  nzPlacement="right"
+  [nzWidth]="640"
+  [nzTitle]="'mdm.taxType.detailTitle' | translate"
+  [nzFooter]="footerTpl"
+  (nzOnClose)="close()"
+>
+  <ng-container *nzDrawerContent>
+    <nz-spin [nzSpinning]="loading">
+      @if (taxType; as t) {
+        <div class="detail-header">
+          <div class="detail-heading">
+            <div class="detail-code">{{ t.code }}</div>
+            <div class="detail-name">{{ t.name }}</div>
+          </div>
+          <nz-tag [nzColor]="t.isActive ? 'success' : 'error'" class="detail-status">
+            {{ (t.isActive ? 'common.statusActive' : 'common.statusInactive') | translate }}
+          </nz-tag>
+        </div>
+
+        <nz-descriptions nzBordered [nzColumn]="2" nzSize="small">
+          <nz-descriptions-item [nzTitle]="'mdm.taxType.code' | translate" [nzSpan]="2">
+            <strong>{{ t.code }}</strong>
+          </nz-descriptions-item>
+          <nz-descriptions-item [nzTitle]="'mdm.taxType.name' | translate" [nzSpan]="2">
+            {{ t.name }}
+          </nz-descriptions-item>
+
+          <nz-descriptions-item [nzTitle]="'mdm.taxType.description' | translate" [nzSpan]="2">
+            <span class="detail-desc">{{ t.description || '-' }}</span>
+          </nz-descriptions-item>
+
+          <nz-descriptions-item [nzTitle]="'common.createdAt' | translate">
+            {{ t.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+          </nz-descriptions-item>
+          <nz-descriptions-item [nzTitle]="'common.updatedAt' | translate">
+            {{ t.updatedAt ? (t.updatedAt | date: 'dd/MM/yyyy HH:mm') : '-' }}
+          </nz-descriptions-item>
+        </nz-descriptions>
+      } @else if (!loading) {
+        <nz-empty></nz-empty>
+      }
+    </nz-spin>
+  </ng-container>
+</nz-drawer>
+
+<ng-template #footerTpl>
+  <div class="drawer-footer">
+    <button nz-button type="button" (click)="close()">
+      {{ 'common.actions.close' | translate }}
+    </button>
+    @if (canEdit && taxType) {
+      <button nz-button nzType="primary" type="button" (click)="onEdit()">
+        <span nz-icon nzType="edit"></span>
+        {{ 'table.action.edit' | translate }}
+      </button>
+    }
+  </div>
+</ng-template>
